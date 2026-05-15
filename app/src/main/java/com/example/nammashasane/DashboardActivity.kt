@@ -1,8 +1,11 @@
 package com.example.nammashasane
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.room.Room
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -10,6 +13,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class DashboardActivity : AppCompatActivity() {
+
+    private lateinit var adapter: InscriptionAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +37,22 @@ class DashboardActivity : AppCompatActivity() {
             findViewById<TextView>(
                 R.id.districtsText
             )
+
+        // RECYCLER VIEW
+
+        val recyclerView = findViewById<RecyclerView>(R.id.inscriptionsRecyclerView)
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        adapter = InscriptionAdapter(emptyList()) { inscription ->
+            val intent = Intent(this, InscriptionDetailActivity::class.java).apply {
+                putExtra("title", inscription.title)
+                putExtra("story", inscription.story)
+                putExtra("kannada", inscription.kannadaTranslation)
+                putExtra("district", inscription.district)
+                putExtra("period", inscription.timePeriod)
+            }
+            startActivity(intent)
+        }
+        recyclerView.adapter = adapter
 
         // DATABASE
 
@@ -80,6 +101,8 @@ class DashboardActivity : AppCompatActivity() {
 
                 districtsText.text =
                     uniqueDistricts.toString()
+
+                adapter.updateData(inscriptions)
             }
         }
     }

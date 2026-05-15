@@ -184,6 +184,26 @@
 
                 </androidx.cardview.widget.CardView>
 
+                <!-- LIST TITLE -->
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Recent Inscriptions"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="#333333"
+                    android:layout_marginTop="28dp"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- RECYCLER VIEW -->
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/inscriptionsRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
+
             </LinearLayout>
 
         </androidx.cardview.widget.CardView>

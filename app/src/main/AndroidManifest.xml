@@ -40,6 +40,12 @@
             android:name=".DashboardActivity"
             android:exported="false"/>
 
+        <!-- DETAIL -->
+
+        <activity
+            android:name=".InscriptionDetailActivity"
+            android:exported="false"/>
+
         <!-- MAIN -->
 
         <activity
