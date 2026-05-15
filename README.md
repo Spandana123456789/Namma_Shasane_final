@@ -139,15 +139,4 @@ later in the repository.
 
 ---
 
-## 👨‍💻 Developed By
 
-Mohammad Kaif
-
-GitHub:
-[https://github.com/kaifu2003](https://github.com/kaifu2003)
-
----
-
-## 📜 License
-
-This project is developed for educational and heritage preservation purposes.
